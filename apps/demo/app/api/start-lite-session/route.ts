@@ -1,8 +1,23 @@
-import { API_KEY, API_URL, AVATAR_ID, IS_SANDBOX } from "../secrets";
+import {
+  API_KEY,
+  API_URL,
+  AVATAR_ID,
+  IS_SANDBOX,
+  hasLiveAvatarApiKey,
+} from "../secrets";
 
 export async function POST() {
   let session_token = "";
   let session_id = "";
+  if (!hasLiveAvatarApiKey) {
+    return new Response(
+      JSON.stringify({
+        error: "Missing LIVEAVATAR_API_KEY in apps/demo/.env.local",
+      }),
+      { status: 500 },
+    );
+  }
+
   try {
     const res = await fetch(`${API_URL}/v1/sessions/token`, {
       method: "POST",
@@ -17,11 +32,12 @@ export async function POST() {
       }),
     });
     if (!res.ok) {
-      const error = await res.json();
-      if (error.error) {
-        const resp = await res.json();
+      const resp = await res.json().catch(() => null);
+      if (resp?.error || resp?.data) {
         const errorMessage =
-          resp.data[0].message ?? "Failed to retrieve session token";
+          resp?.data?.[0]?.message ??
+          resp?.error ??
+          "Failed to retrieve session token";
         return new Response(JSON.stringify({ error: errorMessage }), {
           status: res.status,
         });

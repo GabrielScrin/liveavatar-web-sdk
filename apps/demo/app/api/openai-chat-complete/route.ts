@@ -1,4 +1,4 @@
-import { OPENAI_API_KEY } from "../secrets";
+import { OPENAI_API_KEY, hasOpenAiApiKey } from "../secrets";
 
 const SYSTEM_PROMPT =
   "You are a helpful assistant. You are being used in a demo. Please act courteously and helpfully.";
@@ -21,9 +21,9 @@ export async function POST(request: Request) {
       });
     }
 
-    if (!OPENAI_API_KEY) {
+    if (!hasOpenAiApiKey) {
       return new Response(
-        JSON.stringify({ error: "OpenAI API key not configured" }),
+        JSON.stringify({ error: "Missing OPENAI_API_KEY in apps/demo/.env.local" }),
         {
           status: 500,
           headers: {

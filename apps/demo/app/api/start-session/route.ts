@@ -7,6 +7,7 @@ import {
   CONTEXT_ID,
   LANGUAGE,
   IS_SANDBOX,
+  hasLiveAvatarApiKey,
 } from "../secrets";
 
 interface StartFullModeSessionRequestBody {
@@ -16,6 +17,15 @@ interface StartFullModeSessionRequestBody {
 export async function POST(request: NextRequest) {
   let session_token = "";
   let session_id = "";
+  if (!hasLiveAvatarApiKey) {
+    return new Response(
+      JSON.stringify({
+        error: "Missing LIVEAVATAR_API_KEY in apps/demo/.env.local",
+      }),
+      { status: 500 },
+    );
+  }
+
   try {
     const body: StartFullModeSessionRequestBody = await request
       .json()

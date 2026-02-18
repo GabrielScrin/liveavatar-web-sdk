@@ -6,20 +6,37 @@ This is a quick demo to demonstrate the various capabilities of the LiveAvatar W
 
 This demo was built with NextJS, TailwindCSS and pnpm.
 
-To start up the demo, run the following commands on your terminal within the base directory:
+### Prerequisites
+
+- Node.js 22+
+- Corepack enabled (recommended to run pnpm)
+
+### Setup
+
+From repository root:
 
 ```bash
-pnpm install
-pnpm build
-pnpm run demo
+corepack pnpm install
 ```
 
-You can also run navigate to the `apps/demo` directory and run the following commands:
+Create `apps/demo/.env.local` from `apps/demo/.env.example`, then set:
+
+- `LIVEAVATAR_API_KEY` (required for FULL and LITE sessions)
+- `OPENAI_API_KEY` and `ELEVENLABS_API_KEY` (required only for LITE text/chat flows)
+
+### Run the demo
+
+From repository root:
 
 ```bash
-pnpm install
-pnpm build
-pnpm run dev
+corepack pnpm build
+corepack pnpm run demo
 ```
 
-Navigate to the local demo page on [http://localhost:3000](http://localhost:3000).
+Or from `apps/demo`:
+
+```bash
+corepack pnpm dev
+```
+
+Navigate to [http://localhost:3001](http://localhost:3001).

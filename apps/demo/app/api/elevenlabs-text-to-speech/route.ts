@@ -1,4 +1,4 @@
-import { ELEVENLABS_API_KEY } from "../secrets";
+import { ELEVENLABS_API_KEY, hasElevenLabsApiKey } from "../secrets";
 
 export async function POST(request: Request) {
   try {
@@ -14,9 +14,11 @@ export async function POST(request: Request) {
       });
     }
 
-    if (!ELEVENLABS_API_KEY) {
+    if (!hasElevenLabsApiKey) {
       return new Response(
-        JSON.stringify({ error: "ElevenLabs API key not configured" }),
+        JSON.stringify({
+          error: "Missing ELEVENLABS_API_KEY in apps/demo/.env.local",
+        }),
         {
           status: 500,
           headers: {
